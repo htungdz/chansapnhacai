@@ -1,0 +1,32 @@
+{
+  "name": "TUNG METSI",
+  "short_name": "TUNG METSI",
+  "description": "TUNG METSI — Phân tích & Dự đoán Tài Xỉu MD5 & Thường cho LC79, MAX789, BETVIP, SUNWIN. PiP hệ thống & Auto Cược.",
+  "start_url": "/trang-chu.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080f1b",
+  "theme_color": "#080f1b",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "bieu-tuong-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "bieu-tuong-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "bieu-tuong-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>TUNG METSI · Bảng Cầu &amp; Auto Cược</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="bieu-tuong-iphone.png?v=350">
+<meta name="theme-color" content="#070e1a">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="bieu-tuong-thuong-hieu.webp?v=350" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Oxanium:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="giao-dien-chinh.css?v=350">
+</head>
+<body>
+
+<!-- Intro chuyển động mượt mà khi mở web -->
+<div class="app-intro" id="appIntro" aria-hidden="true">
+  <div class="ai-box">
+    <div class="ai-ring">
+      <img src="bieu-tuong-thuong-hieu.webp?v=350" alt="TUNG METSI" width="84" height="84">
+    </div>
+    <div class="ai-title">TUNG <em>METSI</em></div>
+    <div class="ai-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Nền chuyển động mượt mà -->
+<canvas id="bg3d" class="bg3d" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div>
+
+<!-- Nhạc nền liên tục -->
+<audio id="bgmAudio" src="nhac-nen.mp3" loop preload="auto"></audio>
+
+<div class="app" id="app">
+
+  <!-- ================= HEADER (DARKBAR PILL) ================= -->
+  <header class="hdr darkbar-pill">
+    <div class="hdr-l">
+      <button class="ibtn round" id="btnMenu" type="button" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="ibtn round vip-cup-btn" id="btnHdrVip" type="button" aria-label="Nạp & Gói VIP" title="Gói VIP">
+        <span class="hot-tag">HOT</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      </button>
+    </div>
+
+    <div class="brand-center">
+      <img class="brand-mark" src="bieu-tuong-thuong-hieu.webp?v=350" alt="Logo TUNG METSI" width="38" height="38">
+      <div class="bt">
+        <h1>TUNG <em>METSI</em></h1>
+        <p><span class="tele-inline" id="hdrTele">60 FPS</span> · <span class="gmt7-pill" id="gmt7Clock">--:-- GMT+7</span></p>
+      </div>
+    </div>
+
+    <div class="hdr-r">
+      <button class="hdr-login-pill" id="btnHdrLogin" type="button">ĐĂNG NHẬP</button>
+      <span class="live is-warn" id="liveBadge" aria-live="polite" hidden><i></i>LIVE</span>
+      <button class="ibtn round" id="btnMusic" type="button" aria-label="Nhạc nền" title="Nhạc nền">
+        <svg id="icoMusicOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <svg id="icoMusicOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+      </button>
+      <div class="notif-wrap" id="notifWrap">
+        <button class="ibtn round" id="btnNotif" type="button" aria-label="Thông báo" title="Thông báo">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge" id="notifBadge" hidden>0</span>
+        </button>
+        <div class="notif-dropdown glass-card" id="notifDropdown" hidden>
+          <div class="notif-head">
+            <strong>THÔNG BÁO</strong>
+            <div class="notif-head-acts">
+              <button type="button" id="btnNotifReadAll">Đã đọc</button>
+              <button type="button" id="btnNotifClear">Xóa hết</button>
+            </div>
+          </div>
+          <div class="notif-list" id="notifList">
+            <div class="notif-empty">Chưa có thông báo mới</div>
+          </div>
+        </div>
+      </div>
+      <button class="ibtn round" id="btnTheme" type="button" aria-label="Đổi sáng tối" title="Sáng / Tối">
+        <svg id="icoSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="icoMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- Thanh thông báo nổi -->
+  <div class="ticker-bar glass-card" id="tickerBar">
+    <span class="ticker-pill"><i></i> THÔNG BÁO</span>
+    <span class="ticker-text" id="tickerText">TUNG METSI · Hệ thống phân tích cầu trực tiếp 24/7</span>
+    <button type="button" class="ticker-btn" id="btnTickerDetail">Chi tiết ▾</button>
+  </div>
+
+  <!-- ================= TAB MENU ================= -->
+  <nav class="tab-nav glass-card" id="tabNav" aria-label="Menu chính">
+    <button class="tab-btn on" data-tab="games" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>Sảnh Game</span>
+    </button>
+    <button class="tab-btn" data-tab="wallet" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1"/></svg>
+      <span>Nạp &amp; Gói</span>
+    </button>
+    <button class="tab-btn" data-tab="autobet" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>Auto Cược</span>
+    </button>
+    <button class="tab-btn" data-tab="faq" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Hướng Dẫn</span>
+    </button>
+    <button class="tab-btn" data-tab="settings" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Tài Khoản</span>
+    </button>
+  </nav>
+
+  <!-- ================= TAB: SẢNH GAME ================= -->
+  <div class="tab-view" id="view-games">
+    <div class="games-heading" id="gamesHeading">
+      <div>
+        <span class="section-kicker">CHỌN CỔNG GAME</span>
+        <h2 id="gamesWelcomeTitle">Chọn sảnh bạn muốn theo dõi</h2>
+        <p>Dữ liệu đồng bộ theo thời gian thực, chính xác từng phiên.</p>
+      </div>
+      <div class="heading-badges">
+        <span class="tele-badge" id="globalFpsPing"><b>60 FPS</b> · <b>--ms</b></span>
+        <span class="game-count" id="gameCount">11 SẢNH</span>
+      </div>
+    </div>
+
+    <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Danh mục trò chơi">
+      <button type="button" class="cat-pill on" data-cat="all">TẤT CẢ</button>
+      <button type="button" class="cat-pill" data-cat="taixiu">TÀI XỈU</button>
+      <button type="button" class="cat-pill" data-cat="sicbo">SICBO</button>
+      <button type="button" class="cat-pill" data-cat="khac">KHÁC</button>
+    </div>
+
+    <div class="games-sections" id="games" aria-label="Danh sách sảnh game"></div>
+
+    <section class="selected-game glass-card" id="selectedGame" aria-label="Game đang chọn" hidden>
+      <div class="selected-top-bar">
+        <button class="choice-back" id="btnChooseBack" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          ĐỔI GAME KHÁC
+        </button>
+        <span class="tele-badge strong" id="selectedTele">60 FPS · PING --ms</span>
+      </div>
+
+      <div class="selected-game-head">
+        <img class="selected-game-logo" id="activeGameLogo" src="bieu-tuong-thuong-hieu.webp" alt="Logo game" width="76" height="76">
+        <div class="selected-game-info">
+          <span class="eyebrow">ĐANG CHỌN</span>
+          <strong id="activeGameName">—</strong>
+          <small id="activeGameModes">—</small>
+        </div>
+        <span class="selected-game-mark" aria-hidden="true">✓</span>
+      </div>
+
+      <p class="selected-note" id="activeGameNote">Chọn cách mở bảng cầu bên dưới.</p>
+
+      <div class="selected-actions">
+        <button class="choice-btn choice-pip" id="btnPipChoice" type="button">
+          <span class="choice-icon" aria-hidden="true">▣</span>
+          <span class="choice-copy"><b>BẬT CỬA SỔ NỔI (PIP)</b><small>Xem bảng cầu nổi bên ngoài khi chuyển sang app khác</small></span>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="choice-btn choice-open" id="btnOpenChoice" type="button">
+          <span class="choice-icon" aria-hidden="true">↗</span>
+          <span class="choice-copy"><b>VÀO CHƠI GAME LUÔN</b><small>Mở thẳng trang game kèm bảng cầu nhỏ ở góc màn hình</small></span>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="dual-panels" id="dualPanels" aria-label="Bảng dự đoán" aria-live="polite" hidden></section>
+  </div>
+
+  <!-- ================= TAB: NẠP TIỀN & MUA GÓI ================= -->
+  <div class="tab-view" id="view-wallet" hidden>
+    <section class="card-3d glass-card wallet-page" id="walletPage"></section>
+  </div>
+
+  <!-- ================= TAB: AUTO CƯỢC ================= -->
+  <div class="tab-view" id="view-autobet" hidden>
+    <section class="card-3d glass-card ab-page" id="autoBetPage"></section>
+  </div>
+
+  <!-- ================= TAB: HƯỚNG DẪN & FAQ ================= -->
+  <div class="tab-view" id="view-faq" hidden>
+    <section class="card-3d glass-card faq-page">
+      <div class="card-head">
+        <div>
+          <span class="section-kicker">HƯỚNG DẪN SỬ DỤNG</span>
+          <h3>Cách dùng nhanh &amp; Câu hỏi thường gặp</h3>
+        </div>
+      </div>
+
+      <div class="guide-steps">
+        <div class="guide-step">
+          <span class="guide-num">1</span>
+          <div>
+            <strong>Chọn sảnh game muốn chơi</strong>
+            <p>Ở tab <b>Sảnh Game</b>, chọn cổng game bạn đang chơi (SunWin, LC79, 68GB, E368, 789CLUB, Baccarat hoặc Xổ Số 3 Miền).</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">2</span>
+          <div>
+            <strong>Xem cầu trực tiếp hoặc bật cửa sổ nổi PiP</strong>
+            <p>Bạn có thể xem thẳng kết quả Tài/Xỉu ở 2 bảng bên dưới, bấm <b>Bật cửa sổ nổi (PiP)</b> để ghim ra ngoài màn hình, hoặc bấm <b>Vào chơi game luôn</b> để vừa chơi vừa xem bảng cầu ở góc.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">3</span>
+          <div>
+            <strong>Nạp tiền &amp; Nâng cấp gói VIP</strong>
+            <p>Vào tab <b>Nạp &amp; Gói</b>, nhập số tiền muốn nạp để tạo mã QR chuyển khoản, sau đó chọn gói ngày, tuần, tháng hoặc năm tùy nhu cầu.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ab-section-title" style="margin-top:18px"><span>CÂU HỎI THƯỜNG GẶP (FAQ)</span></div>
+      <div class="faq-list" id="faqList">
+        <details class="faq-item" open>
+          <summary>Làm sao bật cửa sổ nổi PiP trên iPhone (Safari)?</summary>
+          <p>Trên iPhone chạy iOS 15+, hãy mở web bằng trình duyệt <b>Safari</b>, chọn game xong bấm nút <b>Bật cửa sổ nổi (PiP)</b>. Cửa sổ nổi sẽ hiện FPS, PING và cửa Tài/Xỉu ngay trên màn hình.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Tại sao tôi nạp tiền bằng QR xong chưa thấy cộng số dư ngay?</summary>
+          <p>Khi chuyển khoản nhớ ghi đúng <b>nội dung chuyển khoản</b> (ví dụ <code>TM8A1B2C</code>) được tạo trên mã QR. Admin sẽ kiểm tra và duyệt cộng tiền cho tài khoản của bạn trong vài phút.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Dùng Auto Cược LC79 có an toàn không?</summary>
+          <p>Bạn nên đặt sẵn <b>Mục tiêu chốt lãi</b>, <b>Ngưỡng dừng lỗ</b> và <b>Số ván thua liên tiếp tối đa</b> trước khi bật Auto để hệ thống tự động dừng khi chạm ngưỡng, tránh rủi ro cháy vốn.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Máy yếu hoặc bị giật lag thì chỉnh ở đâu?</summary>
+          <p>Vào tab <b>Tài Khoản</b> và bật mục <b>Chế độ Siêu Mượt</b>, web sẽ tắt bớt hiệu ứng làm mờ và nền chuyển động để chạy nhẹ nhàng hơn.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= TAB: TÀI KHOẢN & CÀI ĐẶT ================= -->
+  <div class="tab-view" id="view-settings" hidden>
+    <section class="card-3d glass-card settings-page">
+      <div class="card-head">
+        <div>
+          <span class="section-kicker">CÁ NHÂN HÓA &amp; BẢO MẬT</span>
+          <h3>Tài khoản &amp; Cài đặt</h3>
+        </div>
+      </div>
+      <div class="settings-list" id="settingsList"></div>
+    </section>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot-pro glass-card">
+    <div class="fp-head">
+      <div class="fp-brand">
+        <img src="bieu-tuong-thuong-hieu.webp?v=350" alt="" width="36" height="36">
+        <div>
+          <strong>TUNG METSI</strong>
+          <small><i class="dot-ok"></i> Trực tuyến 24/7</small>
+        </div>
+      </div>
+      <div class="fp-acts">
+        <span class="f-pill" id="footPingBadge">60 FPS</span>
+        <button class="btn primary sm" id="footSupport" type="button">Hỗ Trợ 24/7 ↗</button>
+      </div>
+    </div>
+
+    <div class="fp-grid">
+      <div class="fp-col">
+        <span class="fp-kicker">ĐIỀU HƯỚNG</span>
+        <div class="fp-pills">
+          <button type="button" class="fp-pill" data-go-tab="games">Sảnh Game</button>
+          <button type="button" class="fp-pill" data-go-tab="wallet">Nạp &amp; Gói</button>
+          <button type="button" class="fp-pill" data-go-tab="autobet">Auto Cược</button>
+          <button type="button" class="fp-pill" data-go-tab="faq">Hướng Dẫn</button>
+        </div>
+      </div>
+      <div class="fp-col">
+        <span class="fp-kicker">LIÊN HỆ</span>
+        <div class="fp-info">
+          <a href="mailto:tungmetsi@gmail.com">tungmetsi@gmail.com</a>
+          <span>Số 18 Ngõ 105 Láng Hạ, Đống Đa, Hà Nội</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-legal">
+      <div class="fp-legal-links">
+        <button type="button" data-legal="terms">Điều khoản sử dụng</button>
+        <span>·</span>
+        <button type="button" data-legal="privacy">Chính sách bảo mật</button>
+        <span>·</span>
+        <button type="button" data-legal="license">Giấy phép &amp; Pháp lý</button>
+      </div>
+      <p class="fp-license-note">Giấy phép công nghệ số 2804/GP-TMTech · Nền tảng phân tích dữ liệu xác suất trực tuyến. Người dùng tự chịu trách nhiệm quản lý vốn cá nhân.</p>
+    </div>
+
+    <div class="fp-bottom">
+      <span>© 2026 TUNG METSI · All Rights Reserved</span>
+      <span id="footMusicState">Nhạc nền: Sẵn sàng</span>
+    </div>
+  </footer>
+
+</div>
+
+
+<!-- Thanh nổi nhanh khi đã đăng nhập -->
+<div class="user-dock glass-card" id="userDock" hidden>
+  <button type="button" class="ud-btn ud-green" id="udDeposit">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>
+    <span>NẠP XU</span>
+  </button>
+  <button type="button" class="ud-btn ud-mid" id="udPlan">
+    <strong id="udPlanName">CHƯA CÓ GÓI</strong>
+    <small id="udPlanSub">GÓI HIỆN TẠI</small>
+  </button>
+  <button type="button" class="ud-btn ud-gold" id="udUpgrade">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>MUA GÓI</span>
+  </button>
+</div>
+
+<!-- Glass Sidebar Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="side-drawer" id="sideDrawer" aria-label="Menu điều hướng" hidden>
+  <div class="sd-profile" id="sdProfile"></div>
+  <div class="sd-scroll">
+    <div class="sd-group">
+      <div class="sd-gtitle">KHÁM PHÁ &amp; VIP</div>
+      <button type="button" class="sd-item" data-sd-tab="games"><span class="sd-ico c-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="sd-lbl">Trang chủ</span></button>
+      <button type="button" class="sd-item" data-sd-tab="autobet"><span class="sd-ico c-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="sd-lbl">Auto Cược</span><em class="sd-tag green">LIVE</em></button>
+    </div>
+    <div class="sd-group">
+      <div class="sd-gtitle">TÀI CHÍNH &amp; NÂNG CẤP</div>
+      <button type="button" class="sd-item" data-sd-tab="wallet"><span class="sd-ico c-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><span class="sd-lbl">Nạp tiền</span></button>
+      <button type="button" class="sd-item" data-sd-tab="wallet"><span class="sd-ico c-purple"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="sd-lbl">Mua gói VIP</span><em class="sd-tag hot">HOT</em></button>
+    </div>
+    <div class="sd-group">
+      <div class="sd-gtitle">TÀI KHOẢN &amp; HỖ TRỢ</div>
+      <button type="button" class="sd-item" id="sdOpenNotifs"><span class="sd-ico c-teal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span class="sd-lbl">Thông báo</span></button>
+      <button type="button" class="sd-item" data-sd-tab="settings"><span class="sd-ico c-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="sd-lbl">Hồ sơ</span></button>
+      <button type="button" class="sd-item" data-sd-tab="faq"><span class="sd-ico c-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="sd-lbl">Hướng dẫn &amp; FAQ</span></button>
+      <button type="button" class="sd-item" id="sdSupport"><span class="sd-ico c-cyan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span class="sd-lbl">Hỗ trợ Telegram 24/7</span></button>
+    </div>
+  </div>
+  <button type="button" class="sd-item sd-logout" id="sdLogout" hidden>
+    <span class="sd-ico c-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+    <span class="sd-lbl">Đăng xuất tài khoản</span>
+  </button>
+</aside>
+
+<!-- Thanh nổi dành cho khách chưa đăng nhập -->
+<div class="guest-dock glass-card" id="guestDock" hidden>
+  <button type="button" class="gd-btn" id="gdRegister">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+    <span>ĐĂNG KÝ</span>
+  </button>
+  <button type="button" class="gd-btn gd-mid" id="gdSupport">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>HỖ TRỢ 24/7</span>
+  </button>
+  <button type="button" class="gd-btn gd-primary" id="gdLogin">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+    <span>ĐĂNG NHẬP</span>
+  </button>
+</div>
+
+<!-- ================= ACCOUNT GATE (ON-DEMAND MODAL) ================= -->
+<div class="ov key-ov" id="keyOv" aria-modal="true" role="dialog" aria-labelledby="keyTitle">
+  <div class="ov-mid key-mid">
+    <section class="gate card-3d glass-card auth-modal-v2" aria-label="Tài khoản TUNG METSI">
+      <div class="auth-top-tabs">
+        <button type="button" class="auth-top-tab on" id="tabBtnLogin">ĐĂNG NHẬP</button>
+        <button type="button" class="auth-top-tab" id="tabBtnRegister">ĐĂNG KÝ</button>
+        <button type="button" class="auth-close-x" id="btnGateClose" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="auth-modal-body">
+        <p class="auth-prompt-note" id="authPromptNote" hidden>Bạn cần đăng nhập hoặc đăng ký tài khoản trước khi sử dụng chức năng này.</p>
+        <h2 id="keyTitle" class="sr-only">Đăng nhập tài khoản</h2>
+
+        <!-- Form Đăng Nhập -->
+        <div class="auth-pane" id="authPane-login">
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="loginUser" type="text" maxlength="24" autocomplete="username" placeholder="Nhập tên đăng nhập...">
+          </div>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="loginPass" type="password" maxlength="128" autocomplete="current-password" placeholder="Nhập mật khẩu...">
+            <button type="button" class="pw-eye" data-toggle-pw="loginPass" aria-label="Hiện mật khẩu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="gate-error" id="loginErr" role="alert" aria-live="polite"></div>
+          <button class="btn-gold-pill w100 gate-submit" id="btnAuthLogin" type="button">
+            <span class="btn-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>ĐĂNG NHẬP</span></span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+          <div class="auth-switch-split">
+            <button type="button" class="auth-switch-link" id="goToForgot"><b>Quên mật khẩu?</b></button>
+            <button type="button" class="auth-switch-link" id="goToRegister">Chưa có tài khoản? <b>Đăng ký ngay</b></button>
+          </div>
+        </div>
+
+        <!-- Form Tạo Tài Khoản -->
+        <div class="auth-pane" id="authPane-register" hidden>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="regUser" type="text" maxlength="24" autocomplete="username" placeholder="4–24 ký tự, không dấu...">
+          </div>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="regPass" type="password" maxlength="128" autocomplete="new-password" placeholder="Mật khẩu ít nhất 8 ký tự...">
+            <button type="button" class="pw-eye" data-toggle-pw="regPass" aria-label="Hiện mật khẩu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <input id="regPass2" type="password" maxlength="128" autocomplete="new-password" placeholder="Nhập lại mật khẩu...">
+          </div>
+          <div class="cap-box">
+            <div class="cap-img-row">
+              <img id="regCaptchaImg" alt="Mã xác nhận" width="180" height="58">
+              <button type="button" class="cap-reload" id="btnReloadCaptcha" title="Đổi mã mới">↻ Đổi mã</button>
+            </div>
+            <div class="pill-field" style="margin-top:8px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <input id="regCaptchaInput" type="text" maxlength="6" autocomplete="off" placeholder="Nhập 5 ký tự trong ảnh...">
+            </div>
+          </div>
+          <label class="auth-terms-row" for="regAgreeTerms">
+            <input id="regAgreeTerms" type="checkbox" checked>
+            <span>Tôi đã đọc và đồng ý với <button type="button" class="auth-terms-lnk" data-legal="terms">Điều khoản sử dụng</button>, <button type="button" class="auth-terms-lnk" data-legal="privacy">Chính sách bảo mật</button> &amp; <button type="button" class="auth-terms-lnk" data-legal="license">Giấy phép</button>.</span>
+          </label>
+          <div class="gate-error" id="regErr" role="alert" aria-live="polite"></div>
+          <button class="btn-gold-pill w100 gate-submit" id="btnAuthRegister" type="button">
+            <span class="btn-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span>TẠO TÀI KHOẢN</span></span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+          <div class="auth-switch-center">
+            <button type="button" class="auth-switch-link" id="goToLogin">Đã có tài khoản? <b>Đăng nhập</b></button>
+          </div>
+        </div>
+        <!-- Form Quên Mật Khẩu qua Telegram OTP -->
+        <div class="auth-pane" id="authPane-forgot" hidden>
+          <p class="auth-prompt-note" style="margin-bottom:12px">Nhập tên đăng nhập, bấm mở Bot Telegram và nhấn <b>Start → Chia sẻ SĐT</b> để nhận mã OTP (hiệu lực 5 phút).</p>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="fgUser" type="text" maxlength="24" placeholder="Tên đăng nhập của bạn...">
+          </div>
+          <button class="btn ghost sm w100" id="btnFgGetOtp" type="button" style="margin-bottom:12px">✈ MỞ BOT TELEGRAM LẤY MÃ OTP</button>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="fgOtp" type="text" maxlength="6" inputmode="numeric" placeholder="Nhập mã OTP 6 số...">
+          </div>
+          <div class="pill-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <input id="fgNewPass" type="password" maxlength="128" placeholder="Mật khẩu mới (>= 8 ký tự)...">
+          </div>
+          <div class="gate-error" id="fgErr" role="alert" aria-live="polite"></div>
+          <button class="btn-gold-pill w100 gate-submit" id="btnFgSubmit" type="button">
+            <span class="btn-text">XÁC NHẬN ĐỔI MẬT KHẨU</span>
+          </button>
+          <div class="auth-switch-center">
+            <button type="button" class="auth-switch-link" id="goBackLogin">← Quay lại <b>Đăng nhập</b></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= GAME OVERLAY (IFRAME + LIVE HUD) ================= -->
+<div class="ov game" id="gameOv">
+  <iframe id="gameFrame" title="Sảnh game đang mở" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer"></iframe>
+  <div class="gload" id="gLoad"><span class="gspin"></span><em>ĐANG MỞ SẢNH GAME…</em></div>
+  <div class="gfall" id="gFall" hidden>
+    <div class="gfall-box">
+      <b>TRANG GAME KHÔNG CHO NHÚNG TRỰC TIẾP</b>
+      <p>Bạn có thể mở sang tab mới hoặc quay lại bật cửa sổ nổi PiP để xem cầu song song.</p>
+      <div class="gfall-acts">
+        <button class="btn primary" id="gFallOpenTab" type="button">MỞ TAB MỚI ↗</button>
+        <button class="btn ghost" id="gFallBack" type="button">← QUAY LẠI</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="game-predict-dock" id="gamePredictDock" aria-live="polite">
+    <div class="gpd-head" id="gpdDragHandle">
+      <div class="gpd-title">
+        <span class="mini-bot-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="9" width="20" height="16" rx="6" fill="#0f172a" stroke="#f7be38" stroke-width="2"/>
+            <line x1="16" y1="3" x2="16" y2="9" stroke="#f7be38" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="3" r="2" fill="#34d399"/>
+            <circle cx="12" cy="17" r="2.2" fill="#38bdf8"/>
+            <circle cx="20" cy="17" r="2.2" fill="#38bdf8"/>
+            <rect x="11" y="21" width="10" height="2" rx="1" fill="#f7be38"/>
+          </svg>
+        </span>
+        <span>AI ROBOT · TUNG METSI</span>
+      </div>
+      <div class="gpd-tele">
+        <span class="gpd-fps" id="gpdFpsPing">60 FPS · --ms</span>
+        <button type="button" class="gpd-mini-btn" id="gpdToggle" title="Thu gọn / Mở rộng">−</button>
+      </div>
+    </div>
+    <div class="gpd-content" id="gpdContent">
+      <div class="gpd-modes" id="gpdModes">
+        <div class="gpd-mode-box"><small>ĐANG TẢI…</small></div>
+      </div>
+      <div class="gpd-actions">
+        <button type="button" class="gpd-act-btn" id="gpdPipBtn">▣ BẬT PIP</button>
+        <button type="button" class="gpd-act-btn" id="gpdSyncBtn">↻ LÀM MỚI</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="gbar" aria-label="Điều khiển game">
+    <button class="gbtn gbtn-back" id="btnBack" type="button" aria-label="Quay lại">← THOÁT</button>
+  </div>
+</div>
+
+<!-- Baccarat Intro Screen -->
+<div id="bcrIntroOv" class="bcr-intro-ov" hidden>
+  <picture aria-hidden="true">
+    <source type="image/webp" srcset="anh-gioi-thieu-sanh.webp?v=350">
+    <img src="anh-nen-sanh.webp?v=350" alt="" draggable="false">
+  </picture>
+  <div class="bcr-intro-progress">
+    <div class="bcr-intro-caption"><span>Đang mở sảnh Baccarat Live…</span><span id="bcrIntroPct">0%</span></div>
+    <div class="bcr-intro-track"><div class="bcr-intro-fill" id="bcrIntroFill"></div></div>
+  </div>
+</div>
+
+<!-- Liên Kết Telegram Modal -->
+<div class="ov" id="tgLinkOv" aria-modal="true" role="dialog">
+  <div class="ov-mid">
+    <section class="vip-req-card glass-card">
+      <div class="vr-icon">✈</div>
+      <h3>Liên Kết Telegram OTP</h3>
+      <p>Bấm mở Bot Telegram, chọn <b>Start → Chia sẻ SĐT</b> để nhận mã OTP 6 số, rồi nhập mã vào đây để xác nhận liên kết.</p>
+      <button type="button" class="vr-btn-buy" id="tgLinkGoBtn">✈ MỞ BOT TELEGRAM LẤY OTP</button>
+      <div class="pill-field" style="margin:10px 0 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input id="tgLinkOtpInput" type="text" maxlength="6" inputmode="numeric" placeholder="Nhập mã OTP 6 số từ Bot...">
+      </div>
+      <div class="gate-error" id="tgLinkErr" role="alert" aria-live="polite" style="margin-bottom:8px"></div>
+      <button type="button" class="btn-gold-pill w100" id="tgLinkVerifyBtn" style="margin-bottom:8px">✓ XÁC NHẬN LIÊN KẾT</button>
+      <button type="button" class="vr-btn-back" id="tgLinkSkipBtn">Để sau</button>
+    </section>
+  </div>
+</div>
+
+<!-- Yêu Cầu Kích Hoạt Gói Modal -->
+<div class="ov" id="vipReqOv" aria-modal="true" role="dialog">
+  <div class="ov-mid">
+    <section class="vip-req-card glass-card">
+      <div class="vr-icon">🔑</div>
+      <h3>Yêu Cầu Kích Hoạt Gói</h3>
+      <p>Tài khoản của bạn chưa có gói VIP hoạt động. Vui lòng nâng cấp để mở khóa công cụ dự đoán &amp; Auto Cược.</p>
+      <button type="button" class="vr-btn-buy" id="vrBtnBuy">⚡ Mua Gói Ngay</button>
+      <button type="button" class="vr-btn-back" id="vrBtnBack">← Quay Lại Trang Chủ</button>
+    </section>
+  </div>
+</div>
+
+<!-- ================= SHEET & TOASTS ================= -->
+<div class="ov" id="sheetOv">
+  <div class="ov-mid bottom"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="cau-hinh.js?v=350"></script>
+<script src="ban-quyen.js?v=350"></script>
+<link rel="modulepreload" href="khung-hinh-noi.js?v=350">
+<script src="giao-dien-chinh.js?v=350"></script>
+</body>
+</html>

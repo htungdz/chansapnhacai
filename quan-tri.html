@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070e1a">
+<title>TUNG METSI · Control Center</title>
+<link rel="icon" href="bieu-tuong-thuong-hieu.webp?v=270" type="image/webp">
+<link rel="stylesheet" href="fonts.css?v=270">
+<link rel="stylesheet" href="giao-dien-chinh.css?v=270">
+<style>
+body.admin-page { min-height: 100dvh; overflow: auto; }
+.admin-shell { width: min(100% - 24px, 1120px); margin: 0 auto; padding: 16px 0 56px; display: flex; flex-direction: column; gap: 14px; }
+.adm-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; border-radius: 22px;
+}
+.adm-brand { display: flex; align-items: center; gap: 12px; }
+.adm-brand img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
+.adm-brand strong { display: block; font-family: var(--font-disp); font-size: 16.5px; font-weight: 800; letter-spacing: 0.4px; }
+.adm-brand small { display: block; color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; }
+.adm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.adm-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap; padding: 6px; border-radius: 20px;
+}
+.adm-tab {
+  min-height: 40px; padding: 8px 13px; border: 0; border-radius: 14px;
+  background: transparent; color: var(--mut); font-size: 11.5px; font-weight: 700;
+  transition: all 180ms var(--ease);
+}
+.adm-tab:hover { color: var(--txt); background: rgba(255,255,255,0.06); }
+.adm-tab.on {
+  background: var(--gold-grad); color: #1a1000; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+}
+
+.adm-card {
+  padding: 20px; border-radius: 22px; margin-bottom: 14px;
+}
+.adm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.adm-card-head h2 { margin: 0; font-family: var(--font-disp); font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
+
+.adm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .adm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.adm-kpi { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface2); }
+.adm-kpi b { display: block; font-family: var(--font-disp); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold); }
+.adm-kpi span { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 700; color: var(--mut); }
+
+.adm-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.adm-field label { display: block; margin-bottom: 5px; font-size: 10.5px; font-weight: 800; color: var(--mut); letter-spacing: 0.4px; }
+.adm-field input, .adm-field select {
+  width: 100%; min-height: 44px; padding: 9px 13px; border: 1px solid var(--line-strong);
+  border-radius: 14px; background: var(--surface2); color: var(--txt); font-weight: 600;
+}
+.adm-field input:focus, .adm-field select:focus { outline: none; border-color: var(--gold); }
+
+.adm-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.adm-row:last-child { border-bottom: 0; }
+.adm-table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 16px; margin-top: 12px; }
+.adm-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 12px; }
+.adm-table th, .adm-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.adm-table th { background: var(--surface2); font-size: 10.5px; font-weight: 800; color: var(--mut); }
+.judge { font-weight: 800; }
+.judge.ok { color: var(--ok); }
+.judge.bad { color: var(--tai); }
+
+.adm-keyrow {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface2); margin-top: 8px;
+}
+.adm-key-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.adm-key-meta code { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--gold); }
+.adm-key-meta small { font-size: 11.5px; color: var(--mut); }
+.adm-key-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.adm-gate { min-height: 100dvh; display: grid; place-items: center; padding: 16px; }
+.adm-login { width: min(100%, 400px); padding: 26px 22px; border-radius: 26px; }
+.adm-login img { width: 68px; height: 68px; border-radius: 18px; display: block; margin: 0 auto 12px; box-shadow: 0 10px 26px rgba(0,0,0,0.4); }
+.adm-login h1 { text-align: center; font-family: var(--font-disp); font-size: 20px; font-weight: 800; margin: 0; }
+.adm-login p { text-align: center; font-size: 12.5px; color: var(--mut); margin: 6px 0 18px; }
+.adm-error { min-height: 20px; text-align: center; font-size: 12px; font-weight: 700; color: var(--tai); margin-top: 8px; }
+.adm-top { border-radius: 26px !important; border: 1px solid rgba(56, 189, 248, 0.22); box-shadow: 0 18px 42px rgba(0,0,0,0.42); }
+.adm-tabs { border-radius: 22px !important; border: 1px solid rgba(255,255,255,0.12); }
+.adm-tab { border-radius: 14px !important; cursor: pointer; }
+.adm-card {
+  border-radius: 26px !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  background: radial-gradient(500px 200px at 8% 0%, rgba(56, 189, 248, 0.08), transparent 65%), var(--surface) !important;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+}
+.adm-kpi {
+  border-radius: 20px !important; position: relative; overflow: hidden;
+  transition: transform 180ms var(--ease);
+}
+.adm-kpi:hover { transform: translateY(-2px); }
+.adm-kpi:nth-child(1) { border-color: rgba(247, 190, 56, 0.35); background: linear-gradient(180deg, rgba(247, 190, 56, 0.12), var(--surface2)); }
+.adm-kpi:nth-child(2) { border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), var(--surface2)); }
+.adm-kpi:nth-child(2) b { color: #34d399; }
+.adm-kpi:nth-child(3) { border-color: rgba(244, 63, 94, 0.35); background: linear-gradient(180deg, rgba(244, 63, 94, 0.12), var(--surface2)); }
+.adm-kpi:nth-child(3) b { color: #fb7185; }
+.adm-kpi:nth-child(4) { border-color: rgba(56, 189, 248, 0.35); background: linear-gradient(180deg, rgba(56, 189, 248, 0.12), var(--surface2)); }
+.adm-kpi:nth-child(4) b { color: #38bdf8; }
+.adm-field input, .adm-field select { border-radius: 15px !important; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.adm-field input:focus, .adm-field select:focus { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+.adm-keyrow { border-radius: 18px !important; transition: border-color 180ms ease; }
+.adm-keyrow:hover { border-color: rgba(56, 189, 248, 0.36); }
+.adm-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+</style>
+</head>
+<body class="admin-page">
+<div class="bg-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div>
+
+<div class="adm-gate" id="gate">
+  <form class="adm-login card-3d glass-card" id="loginForm">
+    <a class="btn ghost sm w100" href="/" style="margin-bottom:14px">← QUAY LẠI TUNG METSI</a>
+    <img src="bieu-tuong-thuong-hieu.webp?v=270" alt="TUNG METSI">
+    <h1>TUNG METSI · ADMIN</h1>
+    <p>Đăng nhập để quản lý người dùng, duyệt đơn nạp, chỉnh giá gói và cấu hình web.</p>
+    <div class="adm-field" style="margin-bottom:12px">
+      <label for="pw">MẬT KHẨU QUẢN TRỊ</label>
+      <input id="pw" type="password" autocomplete="current-password" required minlength="8" placeholder="Nhập mật khẩu admin">
+    </div>
+    <button class="btn primary w100" id="go" type="submit">ĐĂNG NHẬP CONTROL CENTER</button>
+    <div class="adm-error" id="loginError" role="alert"></div>
+  </form>
+</div>
+
+<div class="admin-shell" id="adm" hidden>
+  <header class="adm-top glass-bar">
+    <div class="adm-brand">
+      <img src="bieu-tuong-thuong-hieu.webp?v=270" alt="TUNG METSI">
+      <div>
+        <strong>TUNG METSI · CONTROL CENTER</strong>
+        <small id="admEngineInfo">ENGINE v12.5 · TRUNG TÂM ĐIỀU HÀNH VIP</small>
+      </div>
+    </div>
+    <div class="adm-actions">
+      <button class="btn ghost sm" id="admTheme" type="button">GIAO DIỆN SÁNG</button>
+      <a class="btn ghost sm" href="/">VỀ ỨNG DỤNG</a>
+      <button class="btn danger sm" id="out" type="button">ĐĂNG XUẤT</button>
+    </div>
+  </header>
+
+  <nav class="adm-tabs glass-card" aria-label="Menu quản trị">
+    <button class="adm-tab on" data-t="overview" type="button">TỔNG QUAN &amp; PING</button>
+    <button class="adm-tab" data-t="users" type="button">TÀI KHOẢN</button>
+    <button class="adm-tab" data-t="orders" type="button">NẠP TIỀN &amp; QR</button>
+    <button class="adm-tab" data-t="site" type="button">CẤU HÌNH WEB &amp; GÓI</button>
+    <button class="adm-tab" data-t="notifs" type="button">THÔNG BÁO</button>
+    <button class="adm-tab" data-t="games" type="button">SẢNH GAME</button>
+    <button class="adm-tab" data-t="history" type="button">LỊCH SỬ &amp; BACKTEST</button>
+    <button class="adm-tab" data-t="keys" type="button">TẠO KEY</button>
+    <button class="adm-tab" data-t="list" type="button">KHO KEY</button>
+    <button class="adm-tab" data-t="autobets" type="button">AUTO CƯỢC</button>
+    <button class="adm-tab" data-t="security" type="button">BẢO MẬT</button>
+  </nav>
+
+  <section id="t-overview">
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>HIỆU SUẤT DỰ ĐOÁN TOÀN HỆ THỐNG</h2>
+        <button class="btn primary sm" id="btnRefreshAll" type="button">↻ LÀM MỚI TẤT CẢ API</button>
+      </div>
+      <div class="adm-grid">
+        <div class="adm-kpi"><b id="kSess">0</b><span>PHIÊN ĐÃ CHẤM</span></div>
+        <div class="adm-kpi"><b id="kRate">—</b><span>TỈ LỆ ĐÚNG</span></div>
+        <div class="adm-kpi"><b id="kWrong">0</b><span>SỐ LƯỢT SAI</span></div>
+        <div class="adm-kpi"><b id="kStreak">0</b><span>CHUỖI SAI MAX</span></div>
+      </div>
+      <div id="gameStats" style="margin-top:14px"></div>
+    </div>
+
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>TRẠNG THÁI &amp; ĐỘ TRỄ (PING) CÁC CỔNG API</h2></div>
+      <div id="feedStatus"><p class="muted-txt">Đang tải…</p></div>
+    </div>
+  </section>
+
+  <section id="t-users" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>QUẢN LÝ TÀI KHOẢN NGƯỜI DÙNG (<span id="userTotalCount">0</span>)</h2>
+        <button class="btn ghost sm" id="btnReloadUsers" type="button">↻ LÀM MỚI</button>
+      </div>
+      <div class="adm-field" style="margin-bottom:10px"><label for="userSearch">TÌM TÊN ĐĂNG NHẬP / UID</label><input id="userSearch" placeholder="Nhập username hoặc UID…"></div>
+      <div id="userList"><p class="muted-txt">Đang tải danh sách tài khoản…</p></div>
+    </div>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>QUẢN LÝ THIẾT BỊ &amp; CHỐNG CLONE (TỐI ĐA 3 TK/MÁY)</h2>
+        <button class="btn ghost sm" id="btnReloadDevices" type="button">↻ LÀM MỚI</button>
+      </div>
+      <div id="deviceList"><p class="muted-txt">Đang tải danh sách thiết bị…</p></div>
+    </div>
+  </section>
+
+  <section id="t-orders" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>CẤU HÌNH TÀI KHOẢN NHẬN TIỀN QR</h2></div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="bankId">MÃ NGÂN HÀNG (VD: MB, VCB, TCB)</label><input id="bankId" placeholder="MB"></div>
+        <div class="adm-field"><label for="bankAcc">SỐ TÀI KHOẢN</label><input id="bankAcc" placeholder="0987654321"></div>
+        <div class="adm-field"><label for="bankName">TÊN CHỦ TÀI KHOẢN</label><input id="bankName" placeholder="TUNG METSI"></div>
+      </div>
+      <button class="btn primary sm" id="btnSaveBank" type="button">LƯU THÔNG TIN NGÂN HÀNG</button>
+    </div>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>ĐƠN NẠP TIỀN &amp; GIAO DỊCH</h2>
+        <button class="btn ghost sm" id="btnReloadOrders" type="button">↻ LÀM MỚI</button>
+      </div>
+      <div id="admBdsdStatus" style="margin-bottom:12px;padding:10px 12px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px">Đang kiểm tra trạng thái Userbot BDSD…</div>
+      <div id="admOrderList"><p class="muted-txt">Đang tải đơn hàng…</p></div>
+    </div>
+  </section>
+
+  <section id="t-site" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>CẤU HÌNH THÔNG TIN WEB &amp; BẢNG GIÁ GÓI VIP</h2></div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="scSupport">TELEGRAM HỖ TRỢ</label><input id="scSupport" placeholder="@saiginh200"></div>
+        <div class="adm-field"><label for="scSupportUrl">LINK TELEGRAM</label><input id="scSupportUrl" placeholder="https://t.me/saiginh200"></div>
+        <div class="adm-field"><label for="scEmail">EMAIL LIÊN HỆ</label><input id="scEmail" placeholder="tungmetsi@gmail.com"></div>
+      </div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="scAddress">ĐỊA CHỈ CHÂN TRANG</label><input id="scAddress" placeholder="Số 18 Ngõ 105 Láng Hạ, Hà Nội"></div>
+        <div class="adm-field"><label for="scTicker">DÒNG CHẠY THÔNG BÁO MẶC ĐỊNH</label><input id="scTicker" placeholder="Chào mừng bạn đến với TUNG METSI…"></div>
+      </div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="pkg1d">GIÁ BASIC 1 NGÀY (Đ)</label><input id="pkg1d" type="number" min="1000" step="1000"></div>
+        <div class="adm-field"><label for="pkg3d">GIÁ PRO 3 NGÀY (Đ)</label><input id="pkg3d" type="number" min="1000" step="1000"></div>
+        <div class="adm-field"><label for="pkg30d">GIÁ PRO MAX 1 THÁNG (Đ)</label><input id="pkg30d" type="number" min="1000" step="1000"></div>
+        <div class="adm-field"><label for="pkglifetime">GIÁ VĨNH VIỄN (Đ)</label><input id="pkglifetime" type="number" min="1000" step="1000"></div>
+      </div>
+            <div class="adm-form-row">
+        <div class="adm-field"><label for="scBotToken">TELEGRAM BOT TOKEN (OTP &amp; BÁO ĐƠN)</label><input id="scBotToken" placeholder="123456:ABC-DEF..."></div>
+        <div class="adm-field"><label for="scBotUser">USERNAME BOT TELEGRAM (KHÔNG @)</label><input id="scBotUser" placeholder="tungmetsi_bot"></div>
+        <div class="adm-field"><label for="scAdminChat">ADMIN CHAT ID NHẬN THÔNG BÁO</label><input id="scAdminChat" placeholder="123456789"></div>
+      </div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="scWebUrl">LINK WEB CHÍNH (NÚT MỞ WEB TRÊN BOT)</label><input id="scWebUrl" placeholder="https://tungmetsi.onrender.com"></div>
+        <div class="adm-field"><label for="scNotifyChannelUrl">LINK NÚT "KÊNH THÔNG BÁO" TRÊN BOT</label><input id="scNotifyChannelUrl" placeholder="https://t.me/kenhthongbao"></div>
+        <div class="adm-field"><label for="scNotifyChats">ID KÊNH / NHÓM BÁO NẠP TIỀN (NHIỀU ID CÁCH DẤU PHẨY)</label><input id="scNotifyChats" placeholder="-100123456789, -100987654321, @kenh"></div>
+        <div class="adm-field"><label for="scNotifyReg">BÁO BOT KHI CÓ ĐĂNG KÝ MỚI</label><select id="scNotifyReg"><option value="1">Bật (Khuyên dùng)</option><option value="0">Tắt</option></select></div>
+        <div class="adm-field"><label for="scNotifyVisit">BÁO BOT KHI CÓ KHÁCH VÀO WEB</label><select id="scNotifyVisit"><option value="0">Tắt</option><option value="1">Bật</option></select></div>
+      </div>
+      <button class="btn primary" id="btnSaveSite" type="button">LƯU CẤU HÌNH WEB &amp; GIÁ GÓI</button>
+    </div>
+  </section>
+
+  <section id="t-notifs" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>GỬI THÔNG BÁO TOÀN HỆ THỐNG</h2></div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="notifTitle">TIÊU ĐỀ</label><input id="notifTitle" maxlength="80" placeholder="VD: Bảo trì / Cập nhật mới"></div>
+        <div class="adm-field"><label for="notifLevel">MỨC ĐỘ</label><select id="notifLevel"><option value="info">Thông tin</option><option value="success">Thành công / Tin vui</option><option value="warn">Cảnh báo</option></select></div>
+      </div>
+      <div class="adm-field" style="margin-bottom:10px"><label for="notifMsg">NỘI DUNG THÔNG BÁO</label><input id="notifMsg" maxlength="320" placeholder="Nhập nội dung gửi tới tất cả người dùng…"></div>
+      <button class="btn primary" id="btnSendNotif" type="button">PHÁT THÔNG BÁO NGAY</button>
+      <div id="admNotifList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="t-games" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>CẤU HÌNH ĐƯỜNG DẪN SẢNH GAME</h2></div>
+      <p class="muted-txt" style="margin-top:0">Chỉ chấp nhận đường dẫn HTTPS hợp lệ.</p>
+      <div id="gameRows"></div>
+      <button class="btn primary" id="saveGames" type="button" style="margin-top:12px">LƯU CẤU HÌNH SẢNH</button>
+    </div>
+  </section>
+
+  <section id="t-history" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>LỊCH SỬ PHIÊN &amp; MÔ PHỎNG BACKTEST</h2>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn ghost sm" id="btnRunBacktest" type="button">⚡ CHẠY BACKTEST</button>
+          <button class="btn ghost sm" id="btnExportCsv" type="button">⬇ XUẤT CSV</button>
+          <button class="btn danger sm" id="btnClearHist" type="button">XÓA LỊCH SỬ MODE</button>
+        </div>
+      </div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="historyGame">GAME</label><select id="historyGame"></select></div>
+        <div class="adm-field"><label for="historyMode">CHẾ ĐỘ</label><select id="historyMode"></select></div>
+        <div class="adm-field"><label for="historyFilter">LỌC KẾT QUẢ</label><select id="historyFilter"><option value="all">Tất cả</option><option value="DUNG">Chỉ Đúng</option><option value="SAI">Chỉ Sai</option></select></div>
+        <div class="adm-field"><label for="historyLimit">SỐ PHIÊN</label><select id="historyLimit"><option value="50">50</option><option value="100">100</option><option value="200" selected>200</option></select></div>
+      </div>
+      <div id="backtestOut" class="muted-txt" style="margin-bottom:10px"></div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>PHIÊN</th><th>XÚC XẮC</th><th>TỔNG</th><th>KẾT QUẢ</th><th>DỰ ĐOÁN</th><th>TIN CẬY</th><th>ĐÁNH GIÁ</th></tr></thead>
+          <tbody id="historyRows"><tr><td colspan="7" class="muted-txt">Đang tải…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-keys" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>TẠO KEY MỚI</h2></div>
+      <div class="adm-form-row">
+        <div class="adm-field">
+          <label for="plan">THỜI HẠN</label>
+          <select id="plan">
+            <option value="1">1 NGÀY (TEST)</option>
+            <option value="7">7 NGÀY</option>
+            <option value="30" selected>1 THÁNG (30 NGÀY)</option>
+            <option value="90">3 THÁNG (90 NGÀY)</option>
+            <option value="180">6 THÁNG (180 NGÀY)</option>
+            <option value="365">12 THÁNG (365 NGÀY)</option>
+            <option value="3650">VĨNH VIỄN (10 NĂM)</option>
+          </select>
+        </div>
+        <div class="adm-field"><label for="qty">SỐ LƯỢNG (1–50)</label><input id="qty" type="number" min="1" max="50" value="1"></div>
+        <div class="adm-field"><label for="note">GHI CHÚ KHÁCH HÀNG</label><input id="note" maxlength="100" placeholder="VD: Khách VIP Telegram"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="gen" type="button">TẠO KEY NGAY</button>
+        <button class="btn ghost" id="copyAllGen" type="button" hidden>SAO CHÉP TẤT CẢ</button>
+      </div>
+      <div id="genOut" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="t-list" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>KHO KEY ĐÃ TẠO (<span id="keyTotalCount">0</span>)</h2>
+        <button class="btn ghost sm" id="btnReloadKeys" type="button">↻ LÀM MỚI</button>
+      </div>
+      <div class="adm-form-row">
+        <div class="adm-field"><label for="search">TÌM KEY / GHI CHÚ / THIẾT BỊ</label><input id="search" placeholder="Nhập từ khóa tìm kiếm…"></div>
+        <div class="adm-field"><label for="keyStatusFilter">TRẠNG THÁI</label><select id="keyStatusFilter"><option value="all">Tất cả</option><option value="active">Đang hoạt động</option><option value="unbound">Chưa kích hoạt</option><option value="blocked">Đã khóa</option><option value="expired">Hết hạn</option></select></div>
+      </div>
+      <div id="keyList"></div>
+    </div>
+  </section>
+
+  <section id="t-autobets" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head">
+        <h2>GIÁM SÁT PHIÊN AUTO CƯỢC LC79</h2>
+        <button class="btn ghost sm" id="btnReloadAuto" type="button">↻ LÀM MỚI</button>
+      </div>
+      <div id="admAutoList"><p class="muted-txt">Đang tải danh sách phiên Auto…</p></div>
+    </div>
+  </section>
+
+  <section id="t-security" hidden>
+    <div class="adm-card glass-card">
+      <div class="adm-card-head"><h2>ĐỔI MẬT KHẨU QUẢN TRỊ</h2></div>
+      <p class="muted-txt" style="margin-top:0">Mật khẩu mới tối thiểu 12 ký tự. Hệ thống lưu dưới dạng băm scrypt an toàn.</p>
+      <div class="adm-field" style="max-width:420px;margin-bottom:12px"><label for="npw">MẬT KHẨU MỚI</label><input id="npw" type="password" minlength="12" autocomplete="new-password" placeholder="Tối thiểu 12 ký tự"></div>
+      <button class="btn primary" id="savePw" type="button">CẬP NHẬT MẬT KHẨU</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="cau-hinh.js?v=270"></script>
+<script src="quan-tri.js?v=270"></script>
+</body>
+</html>
